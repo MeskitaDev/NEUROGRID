@@ -76,8 +76,54 @@
                 </div>
             </div>
 
-            <!-- Meio -->
+            <!-- Gato direita-->
             <img src="assets/imagens/Straycat.png" alt="gato do jogo Stray" class="gato_wallpaper">
+
+            <!-- TERMINAL ESQUERDA -->
+            <div class="hud-terminal" id="hudTerminal">
+                <div class="hud-top">
+                    <span class="hud-dot"></span>
+                    <span class="hud-path">ROOT@NEUROGRID:~# ./init_session.sh</span>
+                    <span class="hud-clock" id="hudClock">00:00:00:00</span>
+                </div>
+
+                <div class="hud-title-box">
+                    <h2>HELLO_WORLD <span class="slash">//</span><span class="cursor-blink">_</span></h2>
+                    <p class="hud-sub">SISTEMA NEURAL DE NIGHT CITY // PROTOCOLO DE ACESSO ABERTO</p>
+                </div>
+
+                <!-- TELEMETRIA EM TEMPO REAL (MOUSE, BATERIA, RESOLUÇÃO) -->
+                <div class="hud-live-grid">
+                    <div class="hud-metric">
+                        <span class="metric-tag">OPTIC_TRACKING (XY)</span>
+                        <strong id="mouseCoords">X: 0000 // Y: 0000</strong>
+                    </div>
+                    <div class="hud-metric">
+                        <span class="metric-tag">CELL_POWER // BATERIA</span>
+                        <strong id="batteryStatus">SCANNING...</strong>
+                    </div>
+                    <div class="hud-metric">
+                        <span class="metric-tag">VIEWPORT_RES</span>
+                        <strong id="viewportRes">0000 x 0000</strong>
+                    </div>
+                    <div class="hud-metric">
+                        <span class="metric-tag">NEURAL_LINK</span>
+                        <strong id="netPing">12ms // ESTÁVEL</strong>
+                    </div>
+                </div>
+
+                <!-- MINI LOG DE SISTEMA -->
+                <div class="hud-console">
+                    <span>&gt; [OK] KERNEL NEUROGRID v2.77 CARREGADO</span>
+                    <span>&gt; [OK] SINCRONIZAÇÃO DE RASTREIO ÓPTICO ATIVA</span>
+                </div>
+
+                <!-- AÇÕES RÁPIDAS -->
+                <div class="hud-actions">
+                    <a href="cyberware.html" class="hero-btn-primary">ACESSAR CYBERWARES →</a>
+                    <a href="profile.html" class="hero-btn-secondary">ID_OPERADOR</a>
+                </div>
+            </div>
 
             <!-- Frente-->
             <div class="fita-container container-frente">
@@ -259,7 +305,118 @@
                             </div>
                         </div>
                     </article>
+                    <!-- SLIDE 07 -->
+                    <article>
+                        <div class="slider-img">
+                            <img src="assets/imagens/stray.jpg" alt="Stray">
+                        </div>
+                        <div class="slider-info">
+                            <span class="slide-meta">ARQUIVO_07 // 2022 // BLUETWELVE STUDIO</span>
+                            <h3>STRAY</h3>
+                            <p>Em uma metrópole subterrânea murada e iluminada por néon, um gato de rua precisa desvendar um mistério antigo para escapar para a superfície, contando com a ajuda do pequeno drone B-12 em meio a robôs sencientes e ameaças biomecânicas.</p>
+                            <div class="slide-tags">
+                                <span>CIDADE MURADA</span>
+                                <span>AUTÔMATOS</span>
+                                <span>EXPLORAÇÃO</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PRÉVIA DOS MÓDULOS DO SISTEMA -->
+        <section class="modules-preview" aria-label="Explorar módulos da Neurogrid">
+            <div class="modules-header">
+                <div class="modules-title-group">
+                    <span class="cyber-tag">// MAPA_DO_SISTEMA // DIRETRIZES_DE_ACESSO</span>
+                    <h2>MODULES <span class="destaque-verde">NEUROGRID</span></h2>
+                </div>
+                <p class="modules-subtitle">
+                    Selecione um terminal abaixo para acessar o catálogo de implantes, transmissões de Night City, rádio pirata ou seu registro neural.
+                </p>
+            </div>
+
+            <div class="modules-grid">
+                <!-- MÓDULO 02: CYBERWARE -->
+                <a href="cyberware.html" class="module-card">
+                    <div class="module-visual">
+                        <img src="assets/imagens/cybercoluna.png" alt="Catálogo de Implantes Cyberware">
+                        <span class="module-num">02 // IMPLANTES</span>
+                        <div class="module-icon-badge">
+                            <span class="material-symbols-outlined">memory</span>
+                        </div>
+                    </div>
+                    <div class="module-body">
+                        <div class="module-meta">
+                            <span>18 DISPOSITIVOS</span>
+                            <span>SIMULADOR PSYCHE</span>
+                        </div>
+                        <h3>02. CYBERWARE</h3>
+                        <p>Explore próteses militares, ópticas Kiroshi e sistemas neurais. Gerencie seus créditos e teste o limite de estabilidade antes da ciberpsicose.</p>
+                        <span class="module-cta">ACESSAR CATÁLOGO →</span>
+                    </div>
+                </a>
+
+                <!-- MÓDULO 03: CITY -->
+                <a href="city.html" class="module-card">
+                    <div class="module-visual">
+                        <img src="assets/imagens/cyber_city.jpg" alt="Central de Notícias City Feed">
+                        <span class="module-num">03 // N54_NEWS</span>
+                        <div class="module-icon-badge">
+                            <span class="material-symbols-outlined">mystery</span>
+                        </div>
+                    </div>
+                    <div class="module-body">
+                        <div class="module-meta">
+                            <span>12 TRANSMISSÕES</span>
+                            <span>LORE & MUNDO REAL</span>
+                        </div>
+                        <h3>03. CITY</h3>
+                        <p>Acompanhe boletins da NCPD, vazamentos das megacorporações de Night City e atualizações oficiais de jogos e animes do universo cyberpunk.</p>
+                        <span class="module-cta">LER TRANSMISSÕES →</span>
+                    </div>
+                </a>
+
+                <!-- MÓDULO 04: FREQUÊNCIA -->
+                <a href="musica.html" class="module-card">
+                    <div class="module-visual">
+                        <img src="assets/imagens/cybereye.jpg" alt="Estação de Rádio Frequência">
+                        <span class="module-num">04 // PIRATE_RADIO</span>
+                        <div class="module-icon-badge">
+                            <span class="material-symbols-outlined">genres</span>
+                        </div>
+                    </div>
+                    <div class="module-body">
+                        <div class="module-meta">
+                            <span>3 ESTAÇÕES ATIVAS</span>
+                            <span>SPOTIFY INTEGRADO</span>
+                        </div>
+                        <h3>04. FREQUÊNCIA</h3>
+                        <p>Sintonize a rádio clandestina 98.7 NEUROGRID, Morro Rock ou Synthwave Grid com playlists completas para navegar pela Matriz.</p>
+                        <span class="module-cta">SINTONIZAR RÁDIO →</span>
+                    </div>
+                </a>
+
+                <!-- MÓDULO 05: OPERADOR -->
+                <a href="profile.html" class="module-card">
+                    <div class="module-visual">
+                        <img src="assets/imagens/samurai_band.jpg" alt="Perfil do Operador e Crachá">
+                        <span class="module-num">05 // ID_NEURAL</span>
+                        <div class="module-icon-badge">
+                            <span class="material-symbols-outlined">person_eye</span>
+                        </div>
+                    </div>
+                    <div class="module-body">
+                        <div class="module-meta">
+                            <span>CRACHÁ ACRÍLICO</span>
+                            <span>DEV_LOG // CEUB</span>
+                        </div>
+                        <h3>05. OPERADOR</h3>
+                        <p>Emita sua credencial oficial de Netrunner, verifique a telemetria do seu hardware local e acesse o dossiê técnico do desenvolvedor.</p>
+                        <span class="module-cta">ABRIR CREDENCIAL →</span>
+                    </div>
+                </a>
             </div>
         </section>
     </main>
@@ -288,9 +445,10 @@
                 <span class="footer-label">// ACESSO_RÁPIDO</span>
                 <nav>
                     <a href="index.html">01. GRID</a>
-                    <a href="cyberware.html">02. CYBERWARE</a>  
-                    <a href="city.html">04. CITY</a>
-                    <a href="musica.html">05. FREQUÊNCIA</a>
+                    <a href="cyberware.html">02. CYBERWARE</a>
+                    <a href="city.html">03. CITY</a>
+                    <a href="musica.html">04. FREQUÊNCIA</a>
+                    <a href="profile.html">05. OPERADOR</a>
                 </nav>
             </div>
         </div>
@@ -309,5 +467,6 @@
     </footer>
     
     <script src="js/slider.js"></script>
+    <script src="js/terminal.js"></script>
 </body>
 </html>
