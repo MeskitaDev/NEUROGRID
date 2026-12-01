@@ -17,6 +17,312 @@
     --header-height: 75px;
     --sidebar-collapsed: 75px;
     --sidebar-expanded: 240px;
+
+    /* Fundo em grade */
+    --grid-bg: #000000;
+    --grid-gap: 5em;
+    --grid-line: 1px;
+    --grid-color: rgba(255, 255, 255, 0.20);
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--neon-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--font-code);
+    letter-spacing: 1px;
+}
+
+.theme-toggle:hover {
+    border-color: var(--neon-green);
+    background: rgba(198, 255, 52, 0.08);
+}
+
+.theme-toggle .theme-label {
+    font-size: 12px;
+}
+
+/* =========================================================
+    TEMA CLARO
+   ========================================================= */
+html[data-theme="light"] {
+    --bg-dark: #f6fce8;
+    --bg-light: #172033;
+    --border: rgba(23, 32, 51, 0.18);
+    --neon-purple: #6d28d9;
+    --neon-green: #84ac20;
+    --br-light: #172033;
+    --grid-bg: #e4ff9f;
+    --grid-color: rgba(23, 32, 51, 0.12);
+}
+
+html[data-theme="light"] body {
+    background-color: var(--grid-bg) !important;
+    background-image:
+        linear-gradient(
+            -90deg,
+            transparent calc(var(--grid-gap) - var(--grid-line)),
+            var(--grid-color) calc(var(--grid-gap) - var(--grid-line) + 1px),
+            var(--grid-color) var(--grid-gap)
+        ),
+        linear-gradient(
+            0deg,
+            transparent calc(var(--grid-gap) - var(--grid-line)),
+            var(--grid-color) calc(var(--grid-gap) - var(--grid-line) + 1px),
+            var(--grid-color) var(--grid-gap)
+        ) !important;
+    background-size: var(--grid-gap) var(--grid-gap) !important;
+    color: #172033;
+}
+
+html[data-theme="light"] header,
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] footer {
+    background-color: #f6fce8;
+}
+
+html[data-theme="light"] .logo_text,
+html[data-theme="light"] .user-status h3,
+html[data-theme="light"] .footer-logo,
+html[data-theme="light"] .sidebar-nav a,
+html[data-theme="light"] .side-label,
+html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] .version {
+    color: #172033;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+    background-color: #f6fce8;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .news-card,
+html[data-theme="light"] .module-card,
+html[data-theme="light"] .product-card,
+html[data-theme="light"] .slider-card,
+html[data-theme="light"] .cyber-form-box,
+html[data-theme="light"] .dev-dossier,
+html[data-theme="light"] .badge,
+html[data-theme="light"] .neural-loadout-panel,
+html[data-theme="light"] .radio-deck,
+html[data-theme="light"] .news-modal-box {
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #172033;
+}
+
+html[data-theme="light"] .news-ticker,
+html[data-theme="light"] .footer-status,
+html[data-theme="light"] .bar,
+html[data-theme="light"] .hud-terminal,
+html[data-theme="light"] .radio-terminal {
+    background-color: rgba(238, 243, 242, 0.96);
+}
+
+html[data-theme="light"] .src-bar input,
+html[data-theme="light"] .src-bar input::placeholder,
+html[data-theme="light"] .filtro-btn,
+html[data-theme="light"] .input-group input,
+html[data-theme="light"] .input-group select {
+    color: #172033;
+}
+
+/* Textos que ainda tinham branco fixo nos arquivos das paginas */
+html[data-theme="light"] .card h3,
+html[data-theme="light"] .card p,
+html[data-theme="light"] .slider-info h3,
+html[data-theme="light"] .slider-info p,
+html[data-theme="light"] .slide-meta,
+html[data-theme="light"] .painel-esquerda h1,
+html[data-theme="light"] .product-name,
+html[data-theme="light"] .product-id,
+html[data-theme="light"] .product-desc,
+html[data-theme="light"] .module-name,
+html[data-theme="light"] .module-desc,
+html[data-theme="light"] .news-title,
+html[data-theme="light"] .news-excerpt,
+html[data-theme="light"] .ticker-track,
+html[data-theme="light"] .radio-copy,
+html[data-theme="light"] .stats-label,
+html[data-theme="light"] .stats-value,
+html[data-theme="light"] .profile-name,
+html[data-theme="light"] .badge-value,
+html[data-theme="light"] .footer-status,
+html[data-theme="light"] .footer-links a,
+html[data-theme="light"] .dev-credit {
+    color: #172033;
+}
+
+html[data-theme="light"] .card p,
+html[data-theme="light"] .slider-info p,
+html[data-theme="light"] .product-desc,
+html[data-theme="light"] .module-desc,
+html[data-theme="light"] .news-excerpt {
+    opacity: 0.78;
+}
+
+html[data-theme="light"] .painel,
+html[data-theme="light"] .news-ticker,
+html[data-theme="light"] .hud-console,
+html[data-theme="light"] .radio-terminal {
+    color: #172033;
+}
+
+/* Corrige textos com cor branca fixa no rodape e no terminal */
+html[data-theme="light"] footer,
+html[data-theme="light"] footer p,
+html[data-theme="light"] footer span,
+html[data-theme="light"] .footer-status,
+html[data-theme="light"] .footer-status .status,
+html[data-theme="light"] .footer-status .version,
+html[data-theme="light"] .footer-body,
+html[data-theme="light"] .footer-body p,
+html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] .footer-bottom p,
+html[data-theme="light"] .footer-links a,
+html[data-theme="light"] .dev-credit,
+html[data-theme="light"] .hud-terminal,
+html[data-theme="light"] .hud-top,
+html[data-theme="light"] .hud-path,
+html[data-theme="light"] .hud-sub,
+html[data-theme="light"] .metric-tag,
+html[data-theme="light"] .hud-console,
+html[data-theme="light"] .hud-console span {
+    color: #172033;
+}
+
+html[data-theme="light"] footer {
+    background-color: #f6fce8;
+}
+
+html[data-theme="light"] footer .footer-label,
+html[data-theme="light"] footer .dev-credit a,
+html[data-theme="light"] .hud-sub,
+html[data-theme="light"] .hud-metric strong {
+    color: var(--neon-purple);
+}
+
+html[data-theme="light"] footer .highlight,
+html[data-theme="light"] footer .dev-credit a,
+html[data-theme="light"] .hud-clock {
+    color: var(--neon-green);
+}
+
+html[data-theme="light"] .footer-status .version,
+html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] .footer-body p,
+html[data-theme="light"] .hud-top,
+html[data-theme="light"] .metric-tag,
+html[data-theme="light"] .hud-console {
+    opacity: 0.82;
+}
+
+/* Modo claro: textos internos dos cards em todas as paginas */
+html[data-theme="light"] .card,
+html[data-theme="light"] .card *,
+html[data-theme="light"] .slider-card,
+html[data-theme="light"] .slider-card *,
+html[data-theme="light"] .module-card,
+html[data-theme="light"] .module-card *,
+html[data-theme="light"] .product-card,
+html[data-theme="light"] .product-card *,
+html[data-theme="light"] .news-card,
+html[data-theme="light"] .news-card *,
+html[data-theme="light"] .radio-deck,
+html[data-theme="light"] .radio-deck *,
+html[data-theme="light"] .badge,
+html[data-theme="light"] .badge *,
+html[data-theme="light"] .dev-dossier,
+html[data-theme="light"] .dev-dossier *,
+html[data-theme="light"] .cyber-form-box,
+html[data-theme="light"] .cyber-form-box *,
+html[data-theme="light"] .neural-loadout-panel,
+html[data-theme="light"] .neural-loadout-panel *,
+html[data-theme="light"] .news-modal-box,
+html[data-theme="light"] .news-modal-box *,
+html[data-theme="light"] .chip-alert,
+html[data-theme="light"] .chip-alert *,
+html[data-theme="light"] .hardware-card,
+html[data-theme="light"] .hardware-card * {
+    color: #172033;
+}
+
+/* Mantem os destaques coloridos dentro dos cards */
+html[data-theme="light"] .card h2,
+html[data-theme="light"] .card .card-icon,
+html[data-theme="light"] .slide-meta,
+html[data-theme="light"] .module-card .module-num,
+html[data-theme="light"] .module-card .module-meta,
+html[data-theme="light"] .module-card .module-cta,
+html[data-theme="light"] .product-card .product-tier,
+html[data-theme="light"] .product-card .product-cat,
+html[data-theme="light"] .product-card .product-price,
+html[data-theme="light"] .news-card .news-meta,
+html[data-theme="light"] .news-card .read-news-btn,
+html[data-theme="light"] .badge-serial,
+html[data-theme="light"] .badge-status,
+html[data-theme="light"] .stat-head,
+html[data-theme="light"] .stat-head span,
+html[data-theme="light"] .chip-alert strong,
+html[data-theme="light"] .dev-badge,
+html[data-theme="light"] .deck-live,
+html[data-theme="light"] .feed-status-text,
+html[data-theme="light"] .radio-frequency,
+html[data-theme="light"] .cyber-submit-btn,
+html[data-theme="light"] .reset-loadout-btn,
+html[data-theme="light"] .status-safe,
+html[data-theme="light"] .status-risk,
+html[data-theme="light"] .status-critical {
+    color: var(--neon-purple);
+}
+
+html[data-theme="light"] .card h2,
+html[data-theme="light"] .slide-meta,
+html[data-theme="light"] .product-card .product-tier,
+html[data-theme="light"] .product-card .product-cat,
+html[data-theme="light"] .product-card .product-price,
+html[data-theme="light"] .module-card .module-cta,
+html[data-theme="light"] .news-card .read-news-btn,
+html[data-theme="light"] .badge-serial,
+html[data-theme="light"] .stat-head,
+html[data-theme="light"] .chip-alert strong,
+html[data-theme="light"] .dev-badge,
+html[data-theme="light"] .deck-live,
+html[data-theme="light"] .feed-status-text,
+html[data-theme="light"] .radio-frequency,
+html[data-theme="light"] .cyber-submit-btn,
+html[data-theme="light"] .reset-loadout-btn,
+html[data-theme="light"] .status-safe {
+    color: var(--neon-green);
+}
+
+html[data-theme="light"] .chip-alert,
+html[data-theme="light"] .hardware-card,
+html[data-theme="light"] .terminal-item,
+html[data-theme="light"] .badge-field,
+html[data-theme="light"] .dossier-section,
+html[data-theme="light"] .psyche-stats,
+html[data-theme="light"] .loadout-summary,
+html[data-theme="light"] .stat-track,
+html[data-theme="light"] .hud-badge,
+html[data-theme="light"] .module-icon-badge,
+html[data-theme="light"] .product-footer,
+html[data-theme="light"] .deck-footer {
+    background-color: rgba(255, 255, 255, 0.86);
+}
+
+html[data-theme="light"] .card:hover,
+html[data-theme="light"] .product-card:hover,
+html[data-theme="light"] .news-card:hover,
+html[data-theme="light"] .module-card:hover {
+    background-color: #ffffff;
 }
 main {
     margin: 0 0 0 var(--sidebar-collapsed);
@@ -510,6 +816,17 @@ footer {
 
     .user-status {
         gap: 8px;
+    }
+
+    .theme-toggle {
+        min-width: 40px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .theme-toggle .theme-label {
+        display: none;
     }
 
     .credits {
