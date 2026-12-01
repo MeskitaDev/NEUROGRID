@@ -560,3 +560,104 @@ body{
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 960px) {
+    .profile-hub {
+        width: auto;
+        margin: 24px 16px 60px;
+    }
+
+    .operator-zone,
+    .dev-dossier {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 680px) {
+    .cyber-form-box {
+        padding: 22px 16px;
+    }
+
+    .cyber-form-box h2,
+    .badge-name-plate h2 {
+        font-size: 1.35rem;
+        word-break: break-word;
+    }
+
+    .chip-alert {
+        align-items: flex-start;
+        margin: 16px 0;
+    }
+
+    .badge {
+        padding: 18px 14px;
+    }
+
+    .badge-top-bar,
+    .dossier-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .badge-main {
+        grid-template-columns: 1fr;
+    }
+
+    .badge-photo-col {
+        margin: 0 auto;
+    }
+
+    .badge-data-col {
+        min-width: 0;
+    }
+
+    .stats-grid,
+    .telemetry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .badge-actions {
+        width: 100%;
+    }
+
+    .badge-actions > *,
+    .dev-link-item {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dev-profile-top {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-hub {
+        margin: 16px 12px 50px;
+    }
+
+    .cyber-form {
+        gap: 14px;
+    }
+
+    .input-group input,
+    .input-group select,
+    .cyber-submit-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .badge-photo-frame {
+        width: 115px;
+        height: 140px;
+    }
+
+    .dev-dossier {
+        padding: 22px 16px;
+    }
+
+    .dev-profile-top {
+        flex-direction: column;
+    }
+}

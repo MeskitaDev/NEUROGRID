@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const creditsDisplay = document.querySelector('.user-status .credits strong');
     const productCards = document.querySelectorAll('.product-card');
+    const filterButtons = document.querySelectorAll('.filtro [data-filter]');
+    const searchInput = document.getElementById('searchInput');
     const psycheUsedEl = document.getElementById('psycheUsed');
     const psycheBarFill = document.getElementById('psycheBarFill');
     const psycheStatusBadge = document.getElementById('psycheStatusBadge');
@@ -23,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const equippedCountEl = document.getElementById('equippedCount');
     const equippedChipsContainer = document.getElementById('equippedChipsContainer');
     const resetBtn = document.getElementById('resetCyberwareBtn');
+    let activeFilter = document.querySelector('.filtro [data-filter].active')?.dataset.filter || 'todos';
 
     function formatarCreditos(valor) {
         return valor.toLocaleString('pt-BR') + ' ₵';
@@ -32,6 +35,26 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('neurogrid_credits', creditos);
         localStorage.setItem('neurogrid_equipped', JSON.stringify(equipados));
     }
+
+    function filtrarProdutos() {
+        const termoBusca = searchInput?.value.trim().toLocaleLowerCase('pt-BR') || '';
+
+        productCards.forEach(card => {
+            const correspondeCategoria = activeFilter === 'todos' || card.dataset.category === activeFilter;
+            const correspondeBusca = card.textContent.toLocaleLowerCase('pt-BR').includes(termoBusca);
+            card.hidden = !(correspondeCategoria && correspondeBusca);
+        });
+    }
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            activeFilter = button.dataset.filter || 'todos';
+            filterButtons.forEach(filterButton => filterButton.classList.toggle('active', filterButton === button));
+            filtrarProdutos();
+        });
+    });
+
+    searchInput?.addEventListener('input', filtrarProdutos);
 
     function atualizarInterface() {
         // 1. Atualiza o saldo no Header
@@ -170,5 +193,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Inicializa a interface ao abrir a página
+    filtrarProdutos();
     atualizarInterface();
 });
