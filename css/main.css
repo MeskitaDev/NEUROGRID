@@ -86,7 +86,7 @@ html[data-theme="light"] body {
 html[data-theme="light"] .titulo {
     color: white;
     background-color: #6931c2;
-},
+}
 
 html[data-theme="light"] header,
 html[data-theme="light"] .sidebar,
