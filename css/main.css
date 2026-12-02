@@ -83,6 +83,11 @@ html[data-theme="light"] body {
     color: #172033;
 }
 
+html[data-theme="light"] .titulo {
+    color: white;
+    background-color: #6931c2;
+},
+
 html[data-theme="light"] header,
 html[data-theme="light"] .sidebar,
 html[data-theme="light"] footer {
@@ -324,6 +329,45 @@ html[data-theme="light"] .news-card:hover,
 html[data-theme="light"] .module-card:hover {
     background-color: #ffffff;
 }
+
+/* =========================================================
+   CONTROLE DE ACESSIBILIDADE DE FONTE (HEADER)
+   ========================================================= */
+   html {
+    font-size: 100%; /* 16px padrão (1rem = 16px) */
+    transition: font-size 0.2s ease;
+}
+
+.font-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-hud-btn {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--neon-green);
+    font-family: var(--font-code);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.header-hud-btn:hover,
+.header-hud-btn.active {
+    border-color: var(--neon-green);
+    background-color: rgba(198, 255, 52, 0.12);
+    box-shadow: 0 0 10px rgba(198, 255, 52, 0.2);
+}
+
+.header-hud-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
 main {
     margin: 0 0 0 var(--sidebar-collapsed);
     width: calc(100% - var(--sidebar-collapsed));

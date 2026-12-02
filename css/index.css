@@ -297,7 +297,7 @@ body{
 
 .titulo{
     background-color: var(--neon-purple);
-    color: var(--bg-dark);
+    color: black;
     padding: 60px;
 }
 .titulo h1{
@@ -305,6 +305,7 @@ body{
     font-size: 60px;
 }
 .titulo p{
+    font-weight: 600;
     margin-top: 20px;
     font-size: 20px;
 }

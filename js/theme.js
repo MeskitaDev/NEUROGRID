@@ -1,3 +1,7 @@
+
+// =========================================================
+// MODO CLARO E ESCURO
+// =========================================================
 (function () {
     const storageKey = "neurogrid-theme";
 
@@ -42,3 +46,47 @@
         });
     });
 })();
+
+// =========================================================
+// CONTROLE GLOBAL DE TAMANHO DE FONTE
+// =========================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const htmlEl = document.documentElement;
+    const btnInc = document.getElementById('fontIncreaseBtn');
+    const btnDec = document.getElementById('fontDecreaseBtn');
+    const btnReset = document.getElementById('fontResetBtn');
+
+    const MIN_SCALE = 90;   // 90% (14.4px)
+    const MAX_SCALE = 125;  // 125% (20px)
+    const STEP = 5;
+
+    let currentScale = Number(localStorage.getItem('neurogrid_font_scale')) || 100;
+
+    function aplicarEscala(scale) {
+        currentScale = Math.min(Math.max(scale, MIN_SCALE), MAX_SCALE);
+        htmlEl.style.fontSize = `${currentScale}%`;
+        localStorage.setItem('neurogrid_font_scale', currentScale);
+
+        if (btnDec) btnDec.disabled = currentScale <= MIN_SCALE;
+        if (btnInc) btnInc.disabled = currentScale >= MAX_SCALE;
+        if (btnReset) {
+            btnReset.classList.toggle('active', currentScale !== 100);
+            btnReset.textContent = currentScale === 100 ? 'A' : `${currentScale}%`;
+        }
+    }
+
+    // Aplica imediatamente ao carregar qualquer página do site
+    aplicarEscala(currentScale);
+
+    if (btnInc) {
+        btnInc.addEventListener('click', () => aplicarEscala(currentScale + STEP));
+    }
+
+    if (btnDec) {
+        btnDec.addEventListener('click', () => aplicarEscala(currentScale - STEP));
+    }
+
+    if (btnReset) {
+        btnReset.addEventListener('click', () => aplicarEscala(100));
+    }
+});
